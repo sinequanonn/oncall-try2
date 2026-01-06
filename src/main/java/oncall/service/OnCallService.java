@@ -64,24 +64,28 @@ public class OnCallService {
 
         String dayOfWeek = dayOfWeekRepository.getDayOfWeek();
         if (isWeekend) {
-            crewRepository.checkWeekendDuplicateWork(lastCrew.getLastCrew());
-            String crewName = crewRepository.getWeekendCrew();
-            OnCall onCall = new OnCall(crewName, day, dayOfWeek, false);
-            resultRepository.addOnCall(onCall);
-            lastCrew.updateLastCrew(crewName);
+            makeOnCallWeekend(lastCrew, day, dayOfWeek, false);
             return;
         }
         if (isHoliday) {
-            crewRepository.checkWeekendDuplicateWork(lastCrew.getLastCrew());
-            String crewName = crewRepository.getWeekendCrew();
-            OnCall onCall = new OnCall(crewName, day, dayOfWeek, true);
-            resultRepository.addOnCall(onCall);
-            lastCrew.updateLastCrew(crewName);
+            makeOnCallWeekend(lastCrew, day, dayOfWeek, true);
             return;
         }
+        makeOnCallWeekday(day, lastCrew, dayOfWeek);
+    }
+
+    private void makeOnCallWeekday(int day, LastCrew lastCrew, String dayOfWeek) {
         crewRepository.checkWeekdayDuplicateWork(lastCrew.getLastCrew());
         String crewName = crewRepository.getWeekdayCrew();
         OnCall onCall = new OnCall(crewName, day, dayOfWeek, false);
+        resultRepository.addOnCall(onCall);
+        lastCrew.updateLastCrew(crewName);
+    }
+
+    private void makeOnCallWeekend(LastCrew lastCrew, int day, String dayOfWeek, boolean isHoliday) {
+        crewRepository.checkWeekendDuplicateWork(lastCrew.getLastCrew());
+        String crewName = crewRepository.getWeekendCrew();
+        OnCall onCall = new OnCall(crewName, day, dayOfWeek, isHoliday);
         resultRepository.addOnCall(onCall);
         lastCrew.updateLastCrew(crewName);
     }
