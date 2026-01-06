@@ -12,4 +12,20 @@ public class OnCall {
         this.dayOfWeek = dayOfWeek;
         this.isHoliday = isHoliday;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getDay() {
+        return day;
+    }
+
+    public String getDayOfWeek() {
+        return dayOfWeek;
+    }
+
+    public boolean isHoliday() {
+        return isHoliday;
+    }
 }

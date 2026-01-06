@@ -1,5 +1,7 @@
 package oncall.controller;
 
+import oncall.domain.Month;
+import oncall.domain.OnCall;
 import oncall.service.OnCallService;
 import oncall.utils.InputConverter;
 import oncall.utils.Validator;
@@ -23,6 +25,23 @@ public class OnCallController {
     public void run() {
         processInputMonthAndDayOfWeek();
         processInputCrewList();
+
+        processMakeOnCalls();
+        printResult();
+    }
+
+    private void printResult() {
+        Month month = onCallService.findMonth();
+        List<OnCall> onCalls = onCallService.findOnCalls();
+        outputView.printResultOnCalls(month.getMonth(), onCalls);
+    }
+
+    private void processMakeOnCalls() {
+        Month month = onCallService.findMonth();
+        int lastDay = month.getLastDay();
+        for (int i = 1; i < lastDay; i++) {
+            onCallService.makeOnCall(month.getMonth(), lastDay);
+        }
     }
 
     private void processInputCrewList() {

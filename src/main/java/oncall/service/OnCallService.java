@@ -1,7 +1,9 @@
 package oncall.service;
 
 import oncall.domain.DayOfWeek;
+import oncall.domain.Holiday;
 import oncall.domain.Month;
+import oncall.domain.OnCall;
 import oncall.exception.ErrorMessage;
 import oncall.repository.CrewRepository;
 import oncall.repository.DayOfWeekRepository;
@@ -49,5 +51,26 @@ public class OnCallService {
                 throw new IllegalArgumentException(ErrorMessage.INVALID_INPUT.getMessage());
             }
         }
+    }
+
+    public Month findMonth() {
+        return resultRepository.findMonth();
+    }
+
+    public void makeOnCall(int month, int day) {
+        boolean isWeekend = dayOfWeekRepository.isWeekend();
+        boolean isHoliday = Holiday.contains(month, day);
+
+        String dayOfWeek = dayOfWeekRepository.getDayOfWeek();
+        if (isWeekend) {
+            String crewName = crewRepository.getWeekendCrew();
+            OnCall onCall = new OnCall(crewName, day, dayOfWeek, false);
+            resultRepository.addOnCall(onCall);
+            return;
+        }
+    }
+
+    public List<OnCall> findOnCalls() {
+        return resultRepository.findOnCalls();
     }
 }
