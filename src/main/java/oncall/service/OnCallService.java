@@ -4,6 +4,7 @@ import oncall.domain.DayOfWeek;
 import oncall.domain.Holiday;
 import oncall.domain.Month;
 import oncall.domain.OnCall;
+import oncall.dto.LastCrew;
 import oncall.exception.ErrorMessage;
 import oncall.repository.CrewRepository;
 import oncall.repository.DayOfWeekRepository;
@@ -57,17 +58,32 @@ public class OnCallService {
         return resultRepository.findMonth();
     }
 
-    public void makeOnCall(int month, int day) {
+    public void makeOnCall(int month, int day, LastCrew lastCrew) {
         boolean isWeekend = dayOfWeekRepository.isWeekend();
         boolean isHoliday = Holiday.contains(month, day);
 
         String dayOfWeek = dayOfWeekRepository.getDayOfWeek();
         if (isWeekend) {
+            crewRepository.checkWeekendDuplicateWork(lastCrew.getLastCrew());
             String crewName = crewRepository.getWeekendCrew();
             OnCall onCall = new OnCall(crewName, day, dayOfWeek, false);
             resultRepository.addOnCall(onCall);
+            lastCrew.updateLastCrew(crewName);
             return;
         }
+        if (isHoliday) {
+            crewRepository.checkWeekendDuplicateWork(lastCrew.getLastCrew());
+            String crewName = crewRepository.getWeekendCrew();
+            OnCall onCall = new OnCall(crewName, day, dayOfWeek, true);
+            resultRepository.addOnCall(onCall);
+            lastCrew.updateLastCrew(crewName);
+            return;
+        }
+        crewRepository.checkWeekdayDuplicateWork(lastCrew.getLastCrew());
+        String crewName = crewRepository.getWeekdayCrew();
+        OnCall onCall = new OnCall(crewName, day, dayOfWeek, false);
+        resultRepository.addOnCall(onCall);
+        lastCrew.updateLastCrew(crewName);
     }
 
     public List<OnCall> findOnCalls() {

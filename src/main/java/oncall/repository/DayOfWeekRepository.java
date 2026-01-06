@@ -14,4 +14,14 @@ public class DayOfWeekRepository {
     public boolean isWeekend() {
         return dayOfWeeks.get(order).equals("토") || dayOfWeeks.get(order).equals("일");
     }
+
+    public String getDayOfWeek() {
+        String dayOfWeek = dayOfWeeks.get(order);
+        updateDayOfWeekOrder();
+        return dayOfWeek;
+    }
+
+    private void updateDayOfWeekOrder() {
+        order = (order + 1) % 7;
+    }
 }
