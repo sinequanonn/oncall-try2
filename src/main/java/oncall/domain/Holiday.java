@@ -1,5 +1,7 @@
 package oncall.domain;
 
+import java.util.Arrays;
+
 public enum Holiday {
     ONE(1, 1),
     TWO(3, 1),
@@ -17,5 +19,11 @@ public enum Holiday {
     Holiday(int month, int day) {
         this.month = month;
         this.day = day;
+    }
+
+    public static boolean contains(int month, int day) {
+        return Arrays.stream(Holiday.values())
+                .anyMatch(holiday ->
+                        holiday.month == month && holiday.day == day);
     }
 }
