@@ -1,6 +1,7 @@
 package oncall;
 
 import oncall.controller.OnCallController;
+import oncall.repository.ResultRepository;
 import oncall.service.OnCallService;
 import oncall.view.InputView;
 import oncall.view.OutputView;
@@ -27,7 +28,9 @@ public class OnCallConfig {
 
     private OnCallService onCallService() {
         if (onCallService == null) {
-            onCallService = new OnCallService();
+            onCallService = new OnCallService(
+                    new ResultRepository()
+            );
         }
         return onCallService;
     }

@@ -1,8 +1,13 @@
 package oncall.controller;
 
 import oncall.service.OnCallService;
+import oncall.utils.InputConverter;
+import oncall.utils.Validator;
 import oncall.view.InputView;
 import oncall.view.OutputView;
+
+import java.util.List;
+import java.util.function.Supplier;
 
 public class OnCallController {
     private final InputView inputView;
@@ -16,6 +21,37 @@ public class OnCallController {
     }
 
     public void run() {
+        processInputMonthAndDayOfWeek();
+    }
 
+    private void processInputMonthAndDayOfWeek() {
+        while (true) {
+            try {
+                List<String> input = inputMonthAndDayOfWeek();
+                onCallService.saveMonth(InputConverter.convertStrToInt(input.get(0)));
+                return;
+            } catch (IllegalArgumentException exception) {
+                outputView.printError(exception.getMessage());
+
+            }
+        }
+    }
+
+    private List<String> inputMonthAndDayOfWeek() {
+        return execute(() -> {
+            List<String> input = InputConverter.convertInputToList(inputView.inputMonthAndDayOfWeek());
+            Validator.validateMonthAndDayOfWeek(input);
+            return input;
+        });
+    }
+
+    private <T> T execute(Supplier<T> input) {
+        while (true) {
+            try {
+                return input.get();
+            } catch (IllegalArgumentException exception) {
+                outputView.printError(exception.getMessage());
+            }
+        }
     }
 }

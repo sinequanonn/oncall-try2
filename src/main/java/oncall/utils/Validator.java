@@ -1,4 +1,13 @@
 package oncall.utils;
 
+import oncall.exception.ErrorMessage;
+
+import java.util.List;
+
 public class Validator {
+    public static void validateMonthAndDayOfWeek(List<String> input) {
+        if (input.size() != 2) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_INPUT.getMessage());
+        }
+    }
 }
