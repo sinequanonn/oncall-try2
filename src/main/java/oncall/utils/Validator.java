@@ -10,4 +10,10 @@ public class Validator {
             throw new IllegalArgumentException(ErrorMessage.INVALID_INPUT.getMessage());
         }
     }
+
+    public static void validateCrewSize(List<String> crews) {
+        if (crews.size() < 5 || crews.size() > 35) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_INPUT.getMessage());
+        }
+    }
 }

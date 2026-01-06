@@ -22,6 +22,26 @@ public class OnCallController {
 
     public void run() {
         processInputMonthAndDayOfWeek();
+        processInputCrewList();
+    }
+
+    private void processInputCrewList() {
+        while (true) {
+            try {
+                String weekdayCrews = inputView.inputWeekdayCrews();
+                saveWeekdayCrews(weekdayCrews);
+                String weekendCrews = inputView.inputWeekendCrews();
+                return;
+            } catch (IllegalArgumentException exception) {
+                outputView.printError(exception.getMessage());
+            }
+        }
+    }
+
+    private void saveWeekdayCrews(String weekdayCrews) {
+        List<String> crews = InputConverter.convertInputToList(weekdayCrews);
+        Validator.validateCrewSize(crews);
+        onCallService.saveWeekdayCrews(crews);
     }
 
     private void processInputMonthAndDayOfWeek() {
@@ -33,7 +53,6 @@ public class OnCallController {
                 return;
             } catch (IllegalArgumentException exception) {
                 outputView.printError(exception.getMessage());
-
             }
         }
     }

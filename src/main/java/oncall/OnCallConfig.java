@@ -1,6 +1,7 @@
 package oncall;
 
 import oncall.controller.OnCallController;
+import oncall.repository.CrewRepository;
 import oncall.repository.DayOfWeekRepository;
 import oncall.repository.ResultRepository;
 import oncall.service.OnCallService;
@@ -31,7 +32,8 @@ public class OnCallConfig {
         if (onCallService == null) {
             onCallService = new OnCallService(
                     new ResultRepository(),
-                    new DayOfWeekRepository()
+                    new DayOfWeekRepository(),
+                    new CrewRepository()
             );
         }
         return onCallService;
