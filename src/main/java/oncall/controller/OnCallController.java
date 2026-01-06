@@ -29,6 +29,7 @@ public class OnCallController {
             try {
                 List<String> input = inputMonthAndDayOfWeek();
                 onCallService.saveMonth(InputConverter.convertStrToInt(input.get(0)));
+                onCallService.saveDayOfWeek(input.get(1));
                 return;
             } catch (IllegalArgumentException exception) {
                 outputView.printError(exception.getMessage());
