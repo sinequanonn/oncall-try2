@@ -32,6 +32,22 @@ public class OnCallService {
     }
 
     public void saveWeekdayCrews(List<String> crews) {
+        validateDuplicated(crews);
         crewRepository.initWeekdayCrews(crews);
+    }
+
+    public void saveWeekendCrews(List<String> crews) {
+        validateDuplicated(crews);
+        crewRepository.initWeekendCrews(crews);
+    }
+
+    private void validateDuplicated(List<String> crews) {
+        for (String crew : crews) {
+            if (crews.stream()
+                    .filter(name -> name.equals(crew))
+                    .count() >= 2) {
+                throw new IllegalArgumentException(ErrorMessage.INVALID_INPUT.getMessage());
+            }
+        }
     }
 }
