@@ -18,6 +18,19 @@ public class CrewRepository {
         weekdayCrews = newCrews;
     }
 
+    public void initWeekendCrews(List<String> crews) {
+        List<String> newCrews = new ArrayList<>();
+        for (String crew : crews) {
+            if (!weekdayCrews.contains(crew)) {
+                throw new IllegalArgumentException(ErrorMessage.INVALID_INPUT.getMessage());
+            }
+            newCrews.add(crew);
+        }
+        if (newCrews.size() != weekdayCrews.size()) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_INPUT.getMessage());
+        }
+    }
+
     private void validateCrewNameSize(String crew) {
         if (crew.length() > 5) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_INPUT.getMessage());

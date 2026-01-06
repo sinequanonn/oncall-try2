@@ -31,11 +31,18 @@ public class OnCallController {
                 String weekdayCrews = inputView.inputWeekdayCrews();
                 saveWeekdayCrews(weekdayCrews);
                 String weekendCrews = inputView.inputWeekendCrews();
+                saveWeekendCrews(weekendCrews);
                 return;
             } catch (IllegalArgumentException exception) {
                 outputView.printError(exception.getMessage());
             }
         }
+    }
+
+    private void saveWeekendCrews(String weekendCrews) {
+        List<String> crews = InputConverter.convertInputToList(weekendCrews);
+        Validator.validateCrewSize(crews);
+        onCallService.saveWeekendCrews(crews);
     }
 
     private void saveWeekdayCrews(String weekdayCrews) {
