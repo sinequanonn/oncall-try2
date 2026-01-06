@@ -10,4 +10,8 @@ public class DayOfWeekRepository {
     public void initDayOfWeek(String dayOfWeek) {
         this.order = dayOfWeeks.indexOf(dayOfWeek);
     }
+
+    public boolean isWeekend() {
+        return dayOfWeeks.get(order).equals("토") || dayOfWeeks.get(order).equals("일");
+    }
 }
